@@ -27,7 +27,6 @@
 #include <inttypes.h>
 #include <unistd.h>
 
-extern bool is_goodix;
 extern bool use_cancel_hack;
 
 namespace android {
@@ -242,9 +241,6 @@ Return<RequestStatus> BiometricsFingerprint::setActiveGroup(uint32_t gid,
         return RequestStatus::SYS_EINVAL;
     }
     int ret = mDevice->set_active_group(mDevice, gid, storePath.c_str());
-    /* set active group hack for goodix */
-    if ((ret > 0) && is_goodix)
-        ret = 0;
     return ErrorFilter(ret);
 }
 
