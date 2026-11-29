@@ -72,12 +72,8 @@ PRODUCT_PRODUCT_PROPERTIES += \
 endif
 endif
 
-# Fingerprint
-PRODUCT_COPY_FILES += \
-    $(LOCAL_PATH)/configs/blankfile:$(TARGET_COPY_OUT_ODM)/bin/gx_fpd
-
+# Fingerprint (land FPC only)
 PRODUCT_PACKAGES += \
-    android.hardware.biometrics.fingerprint@2.1-service.xiaomi_ulysse \
     android.hardware.biometrics.fingerprint@2.1-service.xiaomi_wt8937
 
 PRODUCT_PACKAGES += \
@@ -113,7 +109,6 @@ PRODUCT_COPY_FILES += \
 PRODUCT_PACKAGES += \
     fstab.qcom_ramdisk \
     init.baseband.sh \
-    init.goodix.sh \
     init.xiaomi.device.rc \
     init.xiaomi.device.sh
 
@@ -142,5 +137,5 @@ PRODUCT_SOONG_NAMESPACES += \
 PRODUCT_PACKAGES += \
     WifiOverlay_prada
 
-# Inherit from vendor blobs
-$(call inherit-product, vendor/xiaomi/Mi8937/Mi8937-vendor.mk)
+# Inherit the upstream vendor blobs with land-only fingerprint exclusions.
+$(call inherit-product, device/xiaomi/Mi8937/vendor-fpc-only.mk)

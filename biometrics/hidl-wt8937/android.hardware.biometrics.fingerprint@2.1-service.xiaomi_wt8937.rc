@@ -10,17 +10,7 @@ service vendor.fps_hal.wt8937 /odm/bin/hw/android.hardware.biometrics.fingerprin
     group system input uhid sdcard_rw
     disabled
 
-service vendor.gx_fpd /odm/bin/gx_fpd
-    class main
-    user system
-    group system
-    disabled
-
 on init
-    # Goodix
-    chown system system /dev/goodix_fp
-    chmod 0644 /dev/goodix_fp
-
     # FPC
     chown system system /sys/devices/soc/soc:fpc1020/compatible_all
     chmod 0664 /sys/devices/soc/soc:fpc1020/compatible_all
@@ -54,43 +44,13 @@ on post-fs-data
 
 on property:ro.vendor.fingerprint.supported=0
     stop vendor.fps_hal.wt8937
-    stop vendor.gx_fpd
 
-# This private land build uses FPC. Skip the Goodix probe and select FPC directly.
+# This private build only supports the FPC-equipped land.
+# Select the ODM HAL directly, independent of old persist.sys.fp.* values.
 on property:ro.vendor.xiaomi.device=land && property:ro.vendor.fingerprint.supported=1
-    setprop persist.sys.fp.vendor switchf
-    setprop persist.sys.fp.onstart 0
-    setprop ro.vendor.fingerprint.init 1
-
-# Preserve Goodix/FPC detection for other devices using this HAL.
-on property:ro.vendor.xiaomi.device=prada && property:ro.vendor.fingerprint.supported=1
-    setprop persist.sys.fp.vendor none
-    setprop persist.sys.fp.onstart 0
-    setprop ro.hardware.gxfingerprint ${ro.vendor.xiaomi.device}
-    setprop ro.vendor.fingerprint.init 1
-    enable vendor.gx_fpd
-
-on property:ro.vendor.xiaomi.device=santoni && property:ro.vendor.fingerprint.supported=1
-    setprop persist.sys.fp.vendor none
-    setprop persist.sys.fp.onstart 0
-    setprop ro.hardware.gxfingerprint ${ro.vendor.xiaomi.device}
-    setprop ro.vendor.fingerprint.init 1
-    enable vendor.gx_fpd
-
-on property:persist.sys.fp.vendor=switchf && property:ro.vendor.fingerprint.init=1 && property:ro.vendor.fingerprint.supported=1
-    stop vendor.gx_fpd
-    setprop ro.hardware.fingerprint ${ro.vendor.xiaomi.device}_fpc
-    enable vendor.fps_hal.wt8937
-
-on property:persist.sys.fp.vendor=goodix && property:persist.sys.fp.onstart=1 && property:ro.vendor.fingerprint.init=1 && property:ro.vendor.fingerprint.supported=1
-    setprop ro.hardware.fingerprint ${ro.vendor.xiaomi.device}_goodix
-    enable vendor.fps_hal.wt8937
-
-# FIXME
-#on property:ro.vendor.fingerprint.state=1 && property:ro.vendor.fingerprint.supported=1
-on property:ro.vendor.fingerprint.supported=1
+    setprop ro.hardware.fingerprint land_fpc
     setprop ro.boot.product.hardware.sku fingerprint
+    enable vendor.fps_hal.wt8937
 
 on property:ro.vendor.fingerprint.state=0 && property:ro.vendor.fingerprint.supported=1
     stop vendor.fps_hal.wt8937
-    stop vendor.gx_fpd

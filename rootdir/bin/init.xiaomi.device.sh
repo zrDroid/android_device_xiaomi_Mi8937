@@ -60,7 +60,7 @@ case "$(cat /sys/xiaomi-msm8937-mach/codename)" in
 		setprop persist.ov16885.flash.low 290
 		setprop persist.ov16885.flash.light 275
 		# Fingerprint
-		setprop ro.vendor.fingerprint.supported 2
+		setprop ro.vendor.fingerprint.supported 0
 		;;
 	"land")
 		# Device Info
@@ -91,8 +91,7 @@ case "$(cat /sys/xiaomi-msm8937-mach/codename)" in
 		setprop persist.vendor.audio.fluence.voicerec false
 		set_acdb_path_props santoni
 		# Fingerprint
-		setprop vendor.fingerprint.disable_notify_cancel_hack 1
-		setprop ro.vendor.fingerprint.supported 1
+		setprop ro.vendor.fingerprint.supported 0
 		;;
 	"prada")
 		setprop ro.vendor.xiaomi.device prada
@@ -106,7 +105,7 @@ case "$(cat /sys/xiaomi-msm8937-mach/codename)" in
 		setprop persist.camera.gyro.disable 1
 		setprop persist.camera.is_type 1
 		# Fingerprint
-		setprop ro.vendor.fingerprint.supported 1
+		setprop ro.vendor.fingerprint.supported 0
 		;;
 esac
 
