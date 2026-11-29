@@ -100,7 +100,6 @@ on property:ro.vendor.xiaomi.device=land
     # General
     mount overlay overlay /odm/bin ro lowerdir=/vendor/bin/overlayfs/land/:/odm/bin
     mount overlay overlay /odm/lib ro lowerdir=/vendor/lib/overlayfs/land/:/odm/lib
-    mount overlay overlay /odm/lib64 ro lowerdir=/vendor/lib64/overlayfs/land/:/odm/lib64
     # Camera
     mount overlay overlay /odm/etc/camera ro lowerdir=/vendor/etc/overlayfs/land/camera/:/odm/etc/camera
     # Sensor
@@ -112,7 +111,6 @@ on property:ro.vendor.xiaomi.device=prada
     # General
     mount overlay overlay /odm/bin ro lowerdir=/vendor/bin/overlayfs/prada/:/odm/bin
     mount overlay overlay /odm/lib ro lowerdir=/vendor/lib/overlayfs/prada/:/odm/lib
-    mount overlay overlay /odm/lib64 ro lowerdir=/vendor/lib64/overlayfs/prada/:/odm/lib64
     # Camera
     mount overlay overlay /odm/etc/camera ro lowerdir=/vendor/etc/overlayfs/prada/camera/:/odm/etc/camera
     # Sensor
@@ -146,7 +144,6 @@ on property:ro.vendor.xiaomi.device=santoni
     # General
     mount overlay overlay /odm/bin ro lowerdir=/vendor/bin/overlayfs/santoni/:/vendor/bin/overlayfs/wt8937-n-camera/:/odm/bin
     mount overlay overlay /odm/lib ro lowerdir=/vendor/lib/overlayfs/santoni/:/vendor/lib/overlayfs/wt8937-n-camera/:/odm/lib
-    mount overlay overlay /odm/lib64 ro lowerdir=/vendor/lib64/overlayfs/santoni/:/odm/lib64
     # Camera
     mount overlay overlay /odm/etc/camera ro lowerdir=/vendor/etc/overlayfs/santoni/camera/:/odm/etc/camera
     # Sensor
