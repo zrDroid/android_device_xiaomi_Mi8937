@@ -73,7 +73,15 @@ int main() {
         ALOGD("Disable notify client on cancel hack.");
     }
 
-    if (!is_goodix) {
+    // Land is configured for direct FPC startup in init; Goodix was never
+    // selected. Avoid opening and releasing an uninitialized Goodix driver.
+    const bool direct_land_fpc = fp_vendor == "switchf" &&
+            android::base::GetProperty("ro.vendor.xiaomi.device", "") == "land";
+    if (direct_land_fpc) {
+        ALOGI("Land FPC: skipping Goodix cleanup.");
+    }
+
+    if (!is_goodix && !direct_land_fpc) {
         fd = open(kGoodixFpDev, 0);
         if (fd < 0) {
             ALOGE("Failed to open goodix fp device for cleanup.");
