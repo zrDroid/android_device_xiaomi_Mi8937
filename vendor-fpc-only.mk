@@ -49,4 +49,10 @@ PRODUCT_COPY_FILES := $(filter-out \
     $(PRODUCT_COPY_FILES))
 PRODUCT_COPY_FILES += \
     device/xiaomi/Mi8937/configs/perf/4.19/commonresourceconfigs.xml:$(TARGET_COPY_OUT_VENDOR)/etc/perf/commonresourceconfigs.xml
+# Describe the governor actually used by MSM8937 on kernel 4.19.
+PRODUCT_COPY_FILES := $(filter-out \
+    vendor/xiaomi/Mi8937/proprietary/vendor/etc/perf/targetconfig.xml:%, \
+    $(PRODUCT_COPY_FILES))
+PRODUCT_COPY_FILES += \
+    device/xiaomi/Mi8937/configs/perf/4.19/targetconfig.xml:$(TARGET_COPY_OUT_VENDOR)/etc/perf/targetconfig.xml
 endif
