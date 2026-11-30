@@ -40,6 +40,15 @@ PRODUCT_COPY_FILES := $(filter-out \
     vendor/xiaomi/Mi8937/proprietary/odm/firmware/ugg/goodixfp.% \
     ,$(PRODUCT_COPY_FILES))
 
+# Experimental 4.19 scroll hints; keep the proprietary copy for older kernels.
+ifeq ($(TARGET_KERNEL_VERSION),4.19)
+PRODUCT_COPY_FILES := $(filter-out \
+    vendor/xiaomi/Mi8937/proprietary/vendor/etc/perf/perfboostsconfig.xml:%, \
+    $(PRODUCT_COPY_FILES))
+PRODUCT_COPY_FILES += \
+    device/xiaomi/Mi8937/configs/perf/4.19/perfboostsconfig.xml:$(TARGET_COPY_OUT_VENDOR)/etc/perf/perfboostsconfig.xml
+endif
+
 # The 4.19 perfd resource catalog has five slots absent from the upstream
 # Mi8937 XML. Keep those resources explicitly unsupported on this kernel.
 # Replace the vendor copy rather than relying on duplicate destination order.
