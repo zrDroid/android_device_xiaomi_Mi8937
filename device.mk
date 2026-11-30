@@ -99,6 +99,11 @@ PRODUCT_COPY_FILES += \
     $(LOCAL_PATH)/configs/blankfile:$(TARGET_COPY_OUT_ODM)/lib64/.placeholder
 
 # Power
+# The 4.19 vendor backend lacks a matching interaction hint. This opt-out
+# requires the companion QTI PowerHAL patch; keep all other modes unchanged.
+ifeq ($(TARGET_KERNEL_VERSION),4.19)
+$(call soong_config_set_bool,qtipower,disable_aidl_interaction_boost,true)
+endif
 $(call soong_config_set,qtipower,tap_to_wake_node,/proc/sys/dev/xiaomi_msm8937_touchscreen/enable_dt2w)
 
 # Recovery
