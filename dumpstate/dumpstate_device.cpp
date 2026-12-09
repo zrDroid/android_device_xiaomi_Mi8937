@@ -170,7 +170,7 @@ extern "C" void dumpstate_device_handler(const int fd, [[maybe_unused]] const bo
     if (mach_codename == "ugg") {
         // Redmi Note 5A / Y1 Prime (ugg)
         SetProperty("ctl.restart", "vendor.fps_hal.ulysse");
-    } else if (mach_codename == "land" || mach_codename == "santoni" || mach_codename == "prada") {
+    } else if (mach_codename == "santoni" || mach_codename == "prada") {
         // Devices with legacy Goodix fingerprint daemon
         SetProperty("ctl.stop", "vendor.fps_hal.wt8937");
         SetProperty("ctl.stop", "vendor.gx_fpd");
