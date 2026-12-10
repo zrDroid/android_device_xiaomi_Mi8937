@@ -13,6 +13,7 @@
 -vendor/lib/libjpegdhw.so:vendor/lib/overlayfs/land/libjpegdhw.so;DISABLE_DEPS;MODULE=land_libjpegdhw
 -vendor/lib/libjpegdmahw.so:vendor/lib/overlayfs/land/libjpegdmahw.so;DISABLE_DEPS;MODULE=land_libjpegdmahw
 -vendor/lib/libjpegehw.so:vendor/lib/overlayfs/land/libjpegehw.so;DISABLE_DEPS;MODULE=land_libjpegehw
+-vendor/lib/libllvd_smore.so:vendor/lib/overlayfs/land/libllvd_smore.so;DISABLE_DEPS;MODULE=land_libllvd_smore|740de4c339772df80858ddd9390f91ead71eadeb
 -vendor/lib/libmmcamera2_c2d_module.so:vendor/lib/overlayfs/land/libmmcamera2_c2d_module.so;DISABLE_DEPS;MODULE=land_libmmcamera2_c2d_module
 -vendor/lib/libmmcamera2_cpp_module.so:vendor/lib/overlayfs/land/libmmcamera2_cpp_module.so;DISABLE_DEPS;MODULE=land_libmmcamera2_cpp_module
 -vendor/lib/libmmcamera2_dcrf.so:vendor/lib/overlayfs/land/libmmcamera2_dcrf.so;DISABLE_DEPS;MODULE=land_libmmcamera2_dcrf
