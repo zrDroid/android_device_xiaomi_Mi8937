@@ -18,6 +18,11 @@ TARGET_KERNEL_VERSION := 4.19
 # Inherit from Mi8937 device
 $(call inherit-product, device/xiaomi/Mi8937/device.mk)
 
+# Load land's audio configuration before the HAL can open the primary device.
+PRODUCT_VENDOR_PROPERTIES += \
+    vendor.audio.mixer_xml.path=/odm/etc/land_mixer_paths_qrd_sku1.xml \
+    vendor.audio.platform_info_xml.path=/odm/etc/land_audio_platform_info_intcodec.xml
+
 # Overlays
 DEVICE_PACKAGE_OVERLAYS += \
     $(LOCAL_PATH)/overlay-lineage
