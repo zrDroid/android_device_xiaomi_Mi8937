@@ -5,9 +5,6 @@ service vendor.xiaomi_device_script /vendor/bin/init.xiaomi.device.sh
     oneshot
 
 # Audio
-on property:ro.vendor.xiaomi.device=land
-    setprop vendor.audio.mixer_xml.path /odm/etc/land_mixer_paths_qrd_sku1.xml
-    setprop vendor.audio.platform_info_xml.path /odm/etc/land_audio_platform_info_intcodec.xml
 on property:ro.vendor.xiaomi.device=prada
     setprop vendor.audio.mixer_xml.path /odm/etc/prada_mixer_paths_mtp.xml
     setprop vendor.audio.platform_info_xml.path /odm/etc/prada_audio_platform_info_intcodec.xml
