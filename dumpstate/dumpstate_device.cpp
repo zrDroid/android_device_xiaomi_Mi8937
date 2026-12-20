@@ -10,7 +10,6 @@ using android::os::dumpstate::CommandOptions;
 using android::os::dumpstate::DumpFileToFd;
 using android::base::GetProperty;
 using android::base::ReadFileToString;
-using android::base::SetProperty;
 
 #define ARRAY_SIZE(array)   sizeof(array) / sizeof(array[0])
 
@@ -113,26 +112,18 @@ extern "C" void dumpstate_device_handler(const int fd, [[maybe_unused]] const bo
         dprintf(fd, "\n");
     }
 
-    // Fingerprint
+    // Fingerprint: land selects the FPC HAL directly when supported.
     dprintf(fd, "------ Fingerprint variant ------\n");
-    if (mach_codename == "ugg") {
-        // Redmi Note 5A / Y1 Prime (ugg)
-        tempStr = GetProperty("ro.boot.fpsensor", "");
-        if (tempStr == "fpc")
-            dprintf(fd, "FPC\n");
-        else if (tempStr == "gdx")
-            dprintf(fd, "Goodix\n");
+    if (mach_codename == "land") {
+        tempStr = GetProperty("ro.vendor.fingerprint.supported", "");
+        if (tempStr == "1")
+            dprintf(fd, "FPC (configured)\n");
+        else if (tempStr == "0")
+            dprintf(fd, "Not supported\n");
         else
-            dprintf(fd, "Invalid\n");
-    } else if (mach_codename == "land" || mach_codename == "santoni" || mach_codename == "prada") {
-        // Devices with legacy Goodix fingerprint daemon
-        tempStr = GetProperty("persist.sys.fp.vendor", "");
-        if (tempStr == "switchf")
-            dprintf(fd, "FPC\n");
-        else if (tempStr == "goodix")
-            dprintf(fd, "Goodix\n");
-        else
-            dprintf(fd, "Invalid\n");
+            dprintf(fd, "Unknown\n");
+    } else {
+        dprintf(fd, "Not supported\n");
     }
     dprintf(fd, "\n");
 
@@ -164,21 +155,6 @@ extern "C" void dumpstate_device_handler(const int fd, [[maybe_unused]] const bo
 
     // Touchscreen virtualkeys
     DumpFileToFd(fd, "Touchscreen virtualkeys: ist30xx_ts_input", "/sys/board_properties/virtualkeys.ist30xx_ts_input");
-
-    /* Restart services (To make their early logs appear again on logcat) */
-    // Fingerprint
-    if (mach_codename == "ugg") {
-        // Redmi Note 5A / Y1 Prime (ugg)
-        SetProperty("ctl.restart", "vendor.fps_hal.ulysse");
-    } else if (mach_codename == "santoni" || mach_codename == "prada") {
-        // Devices with legacy Goodix fingerprint daemon
-        SetProperty("ctl.stop", "vendor.fps_hal.wt8937");
-        SetProperty("ctl.stop", "vendor.gx_fpd");
-        SetProperty("ctl.start", "vendor.gx_fpd");
-        usleep(500000);
-        SetProperty("ctl.start", "vendor.fps_hal.wt8937");
-    }
-    usleep(500000);
 
     return;
 }
