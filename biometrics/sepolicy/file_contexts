@@ -5,5 +5,3 @@
 # Keep labels for the unused kernel node and legacy data; no HAL access.
 /dev/goodix_fp					u:object_r:gx_fpd_device:s0
 /data/gf_data(/.*)?                             u:object_r:gx_fpd_data_file:s0
-# Do not relabel old Goodix files when recursively restoring persist.
-/mnt/vendor/persist/data/gxfp(/.*)?		<<none>>
