@@ -55,7 +55,7 @@ static const variant_info_t land_info = {
     .marketname = "",
     .model = "Redmi 3S",
     .build_fingerprint = "",
-    .dpi = 280,
+    .dpi = 240,
 };
 
 static const variant_info_t santoni_info = {
